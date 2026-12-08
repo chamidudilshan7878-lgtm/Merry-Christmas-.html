@@ -848,13 +848,11 @@
   <canvas id="bgCanvas"></canvas>
   <canvas id="fxCanvas"></canvas>
 
-  <!-- Hidden Audio Input & Player -->
-  <input type="file" id="audioFileInput" accept="audio/*" style="display: none;" />
-  <audio id="bgAudio" loop preload="auto"></audio>
+  <!-- Repository Audio Player -->
+  <audio id="bgAudio" src="./song.mp3" loop preload="auto"></audio>
 
   <!-- Top Controls -->
   <div class="top-bar">
-    <button type="button" class="icon-btn" id="uploadAudioBtn">🎵 Upload Audio</button>
     <button type="button" class="icon-btn" id="muteBtn">🔊 Mute</button>
   </div>
 
@@ -984,53 +982,23 @@
 
   <script>
     /* =====================================================================
-       AUDIO PLAYER & LOCAL AUDIO FILE UPLOAD
+       AUDIO PLAYER (PLAYS ./song.mp3 FROM GITHUB REPOSITORY)
        ===================================================================== */
     const bgAudio = document.getElementById('bgAudio');
-    const audioFileInput = document.getElementById('audioFileInput');
-    const uploadAudioBtn = document.getElementById('uploadAudioBtn');
     const muteBtn = document.getElementById('muteBtn');
 
     let isMuted = false;
-    let currentObjectUrl = null;
-
-    // Optional: set a direct file URL here if hosting alongside the HTML, e.g. "./christmas.mp3"
-    const DEFAULT_AUDIO_URL = "";
-
-    if (DEFAULT_AUDIO_URL) {
-      bgAudio.src = DEFAULT_AUDIO_URL;
-    }
-
-    uploadAudioBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      audioFileInput.click();
-    });
-
-    audioFileInput.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-
-      if (currentObjectUrl) {
-        URL.revokeObjectURL(currentObjectUrl);
-      }
-
-      currentObjectUrl = URL.createObjectURL(file);
-      bgAudio.src = currentObjectUrl;
-      bgAudio.muted = isMuted;
-
-      const shortName = file.name.length > 18 ? file.name.slice(0, 15) + '...' : file.name;
-      uploadAudioBtn.textContent = `🎵 ${shortName}`;
-
-      bgAudio.play().catch(() => {});
-    });
+    bgAudio.src = "./song.mp3";
 
     function playCustomAudioIfReady() {
-      if (!bgAudio.src) return;
       bgAudio.muted = isMuted;
       if (bgAudio.paused) {
         bgAudio.play().catch(() => {});
       }
     }
+
+    // Unlock audio on the very first tap/click anywhere on the page
+    document.addEventListener('pointerdown', playCustomAudioIfReady, { once: true });
 
     muteBtn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -1038,7 +1006,7 @@
       bgAudio.muted = isMuted;
       muteBtn.classList.toggle('muted', isMuted);
       muteBtn.textContent = isMuted ? '🔇 Unmute' : '🔊 Mute';
-      if (!isMuted && bgAudio.src) {
+      if (!isMuted) {
         bgAudio.play().catch(() => {});
       }
     });
