@@ -6,7 +6,7 @@
   <title>🎄 Merry Christmas! ✨</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-top: #040b1a;
@@ -49,23 +49,53 @@
     #bgCanvas { z-index: 1; }
     #fxCanvas { z-index: 35; }
 
+    /* Shooting Stars */
+    .shooting-star {
+      position: fixed;
+      top: 12%;
+      left: 75%;
+      width: 110px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.95), rgba(250,204,21,0.4), transparent);
+      border-radius: 999px;
+      transform: rotate(-32deg);
+      opacity: 0;
+      z-index: 2;
+      pointer-events: none;
+      animation: shootStar 6.5s ease-in-out infinite;
+    }
+    .shooting-star.s2 {
+      top: 24%;
+      left: 55%;
+      width: 85px;
+      animation-delay: 3.2s;
+    }
+    @keyframes shootStar {
+      0%, 82% { opacity: 0; transform: translate(0, 0) rotate(-32deg) scale(0.7); }
+      86% { opacity: 1; transform: translate(-40px, 25px) rotate(-32deg) scale(1); }
+      95% { opacity: 0; transform: translate(-240px, 150px) rotate(-32deg) scale(0.8); }
+      100% { opacity: 0; transform: translate(-240px, 150px) rotate(-32deg) scale(0.8); }
+    }
+
+    /* Aurora Borealis Glow */
     .aurora {
       position: fixed;
       top: -10%;
       left: -20%;
       width: 140%;
       height: 45%;
-      background: radial-gradient(ellipse at 50% 50%, rgba(16, 185, 129, 0.22), rgba(56, 189, 248, 0.12), transparent 70%);
+      background: radial-gradient(ellipse at 50% 50%, rgba(16, 185, 129, 0.24), rgba(56, 189, 248, 0.14), transparent 70%);
       filter: blur(30px);
       animation: auroraMove 12s ease-in-out infinite alternate;
       z-index: 1;
       pointer-events: none;
     }
     @keyframes auroraMove {
-      0% { transform: translateX(-5%) scaleY(1); opacity: 0.6; }
+      0% { transform: translateX(-5%) scaleY(1); opacity: 0.65; }
       100% { transform: translateX(5%) scaleY(1.25); opacity: 0.95; }
     }
 
+    /* Moon */
     .moon {
       position: fixed;
       top: 7%;
@@ -84,6 +114,7 @@
       to { transform: scale(1.05); }
     }
 
+    /* Flying Santa Sleigh */
     .santa-sleigh {
       position: fixed;
       top: 13%;
@@ -103,6 +134,7 @@
       100% { transform: translateX(calc(100vw + 260px)) translateY(5px) rotate(3deg); opacity: 0; }
     }
 
+    /* Top Control Bar */
     .top-bar {
       position: fixed;
       top: 14px;
@@ -141,12 +173,12 @@
       z-index: 55;
       font-size: 10.5px;
       letter-spacing: 0.4px;
-      color: rgba(15, 23, 42, 0.72);
-      background: rgba(255, 255, 255, 0.55);
+      color: rgba(15, 23, 42, 0.75);
+      background: rgba(255, 255, 255, 0.62);
       backdrop-filter: blur(4px);
       padding: 3px 9px;
       border-radius: 999px;
-      border: 1px solid rgba(15, 23, 42, 0.1);
+      border: 1px solid rgba(15, 23, 42, 0.12);
       pointer-events: none;
     }
     .creator-credit span {
@@ -176,6 +208,55 @@
       box-shadow: 0 -10px 25px rgba(255, 255, 255, 0.3);
       z-index: 6;
       pointer-events: none;
+    }
+
+    /* Cute Gift Boxes on the Snow Ground */
+    .gift-box {
+      position: fixed;
+      bottom: 34px;
+      z-index: 8;
+      border-radius: 5px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+      animation: giftBob 2.6s ease-in-out infinite alternate;
+    }
+    .gift-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 100%;
+      background: var(--gold);
+    }
+    .gift-box::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      width: 100%;
+      height: 6px;
+      background: var(--gold);
+    }
+    .gift-1 {
+      left: 16%;
+      width: 28px;
+      height: 24px;
+      background: #dc2626;
+    }
+    .gift-2 {
+      right: 17%;
+      bottom: 32px;
+      width: 32px;
+      height: 26px;
+      background: #16a34a;
+      animation-delay: 0.9s;
+    }
+    @keyframes giftBob {
+      from { transform: translateY(0) rotate(-2deg); }
+      to { transform: translateY(-4px) rotate(2deg); }
     }
 
     .tree {
@@ -459,8 +540,8 @@
     }
 
     .envelope-3d {
-      width: 330px;
-      height: 225px;
+      width: 332px;
+      height: 228px;
       position: relative;
       transform-style: preserve-3d;
       transition: transform 0.9s cubic-bezier(0.4, 0.2, 0.2, 1);
@@ -569,11 +650,11 @@
       left: 14px;
       right: 14px;
       bottom: 12px;
-      height: 195px;
+      height: 198px;
       background: var(--card-bg);
       border-radius: 12px;
       border: 2px solid var(--gold-dark);
-      padding: 16px 14px;
+      padding: 15px 14px;
       text-align: center;
       box-shadow: 0 6px 20px rgba(0,0,0,0.3);
       z-index: 2;
@@ -584,13 +665,13 @@
       overflow: hidden;
     }
     .envelope-3d.opened .greeting-card {
-      transform: translateY(-135px);
-      height: 295px;
+      transform: translateY(-136px);
+      height: 306px;
       z-index: 10;
       box-shadow: 0 20px 45px rgba(0,0,0,0.6);
     }
 
-    .card-top-decor { font-size: 22px; letter-spacing: 6px; }
+    .card-top-decor { font-size: 20px; letter-spacing: 5px; }
     .card-heading {
       font-family: 'Great Vibes', cursive;
       font-size: 34px;
@@ -598,19 +679,35 @@
       line-height: 1.1;
     }
     .card-body {
-      font-size: 13px;
-      line-height: 1.55;
+      font-size: 12.5px;
+      line-height: 1.5;
       color: #1e293b;
-      margin: 6px 0;
+      margin: 4px 0;
+    }
+    .wish-pill-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 4px 0;
+    }
+    .wish-pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #14532d;
+      background: #fef9c3;
+      border: 1px solid #facc15;
+      padding: 2px 8px;
+      border-radius: 999px;
     }
     .card-highlight {
       font-weight: 700;
       color: #15803d;
-      font-size: 14px;
+      font-size: 13px;
     }
     .card-sign {
       font-family: 'Great Vibes', cursive;
-      font-size: 24px;
+      font-size: 25px;
       color: #b91c1c;
     }
 
@@ -696,6 +793,8 @@
 <body>
 
   <div class="aurora"></div>
+  <div class="shooting-star"></div>
+  <div class="shooting-star s2"></div>
   <div class="moon"></div>
   <div class="santa-sleigh">🦌🦌🛷🎅✨</div>
 
@@ -740,8 +839,12 @@
   <div class="ground-back"></div>
   <div class="ground-front"></div>
 
+  <!-- Decorative Snow Gifts -->
+  <div class="gift-box gift-1"></div>
+  <div class="gift-box gift-2"></div>
+
   <!-- Creator Credit in Bottom Right Corner -->
-  <div class="creator-credit">Made by <span>Chamidu Dilshan Don</span></div>
+  <div class="creator-credit">Made by <span>Chamidu Dilshan</span></div>
 
   <!-- Main Interactive Stage -->
   <div class="stage">
@@ -787,7 +890,7 @@
           <div class="env-address">
             <div class="to-label">A Special Christmas Wish For:</div>
             <div class="to-name" id="displayTo">My Dear Friend</div>
-            <div class="from-label">From: <strong id="displayFrom">Chamidu Dilshan Don</strong></div>
+            <div class="from-label">From: <strong id="displayFrom">Chamidu Dilshan</strong></div>
           </div>
           <div class="env-footer">
             <span>🎄 Dec 25</span>
@@ -805,8 +908,13 @@
             <p class="card-body" id="displayMsg">
               May your heart be filled with joy, your home with warmth, and your life with endless blessings this Christmas and throughout the New Year!
             </p>
-            <div class="card-highlight">Wishing You Peace, Love & Happiness! 🎁</div>
-            <div class="card-sign" id="displaySign">~ Chamidu Dilshan Don</div>
+            <div class="wish-pill-row">
+              <span class="wish-pill">✨ Joy</span>
+              <span class="wish-pill">❄️ Peace</span>
+              <span class="wish-pill">🎁 Blessings</span>
+            </div>
+            <div class="card-highlight">Wishing You Magic & Happiness!</div>
+            <div class="card-sign" id="displaySign">~ Chamidu Dilshan</div>
           </div>
 
           <div class="pocket-left"></div>
@@ -827,8 +935,9 @@
   <script>
     /* =====================================================================
        CUSTOM SONG SETTING:
-       ඔයාට ඕනේ MP3 සිංදුවක link එකක් මෙතන "..." ඇතුළේ දාන්න.
-       (හිස්ව තැබුවොත් Jingle Bells melody එක play වෙයි)
+       පස්සේ ඔයාට ඕනේ MP3 sound/song link එකක් මෙතන "..." ඇතුළේ දාන්න.
+       (දැනට sound එක off/silent තියලා තියෙන්නේ; link එකක් දැම්මොත් play වෙයි)
+       උදා: const CUSTOM_SONG_URL = "https://raw.githubusercontent.com/.../sound.mp3";
        ===================================================================== */
     const CUSTOM_SONG_URL = "";
 
@@ -863,7 +972,7 @@
     decorateTree('treeLeft');
     decorateTree('treeRight');
 
-    /* --- 2. SNOWFALL & TWINKLING STARS CANVAS --- */
+    /* --- 2. SNOWFALL, TWINKLING STARS & SPARKLES CANVAS --- */
     const bgCanvas = document.getElementById('bgCanvas');
     const bgCtx = bgCanvas.getContext('2d');
     const fxCanvas = document.getElementById('fxCanvas');
@@ -878,27 +987,27 @@
     window.addEventListener('resize', resize);
     resize();
 
-    const stars = Array.from({ length: 65 }, () => ({
+    const stars = Array.from({ length: 75 }, () => ({
       x: Math.random() * W,
       y: Math.random() * (H * 0.65),
-      r: Math.random() * 1.8 + 0.5,
+      r: Math.random() * 1.9 + 0.5,
       a: Math.random(),
       da: (Math.random() - 0.5) * 0.03
     }));
 
-    const snowflakes = Array.from({ length: 90 }, () => ({
+    const snowflakes = Array.from({ length: 105 }, () => ({
       x: Math.random() * W,
       y: Math.random() * H,
-      r: Math.random() * 3.2 + 1.2,
+      r: Math.random() * 3.4 + 1.1,
       vy: Math.random() * 1.4 + 0.6,
-      vx: (Math.random() - 0.5) * 0.7,
-      opacity: Math.random() * 0.7 + 0.3
+      vx: (Math.random() - 0.5) * 0.75,
+      opacity: Math.random() * 0.75 + 0.25
     }));
 
     let particles = [];
 
-    function createBurst(x, y, count = 55) {
-      const palette = ['#ffffff', '#facc15', '#ef4444', '#22c55e', '#38bdf8'];
+    function createBurst(x, y, count = 60) {
+      const palette = ['#ffffff', '#facc15', '#ef4444', '#22c55e', '#38bdf8', '#f472b6'];
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = Math.random() * 6 + 2;
@@ -909,6 +1018,22 @@
           r: Math.random() * 4 + 2,
           color: palette[Math.floor(Math.random() * palette.length)],
           life: 1
+        });
+      }
+    }
+
+    function createSparkle(x, y) {
+      const palette = ['#fef08a', '#ffffff', '#38bdf8', '#f472b6'];
+      for (let i = 0; i < 8; i++) {
+        const angle = (Math.PI * 2 * i) / 8;
+        const speed = Math.random() * 2.2 + 0.8;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: Math.random() * 2.6 + 1.2,
+          color: palette[i % palette.length],
+          life: 0.85
         });
       }
     }
@@ -927,7 +1052,7 @@
 
       snowflakes.forEach(f => {
         f.y += f.vy;
-        f.x += f.vx + Math.sin(f.y * 0.015) * 0.3;
+        f.x += f.vx + Math.sin(f.y * 0.015) * 0.35;
         if (f.y > H) { f.y = -5; f.x = Math.random() * W; }
         if (f.x > W) f.x = 0;
         if (f.x < 0) f.x = W;
@@ -943,8 +1068,8 @@
       particles.forEach(p => {
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.12;
-        p.life -= 0.018;
+        p.vy += 0.1;
+        p.life -= 0.02;
         fxCtx.beginPath();
         fxCtx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
         fxCtx.fillStyle = p.color;
@@ -957,42 +1082,9 @@
     }
     animate();
 
-    /* --- 3. JINGLE BELLS AUDIO ENGINE (AUTOPLAY + MUTE + STOP ON LEAVE) --- */
+    /* --- 3. SOUND / SONG CONTROLLER (READY FOR LATER CUSTOM SOUND) --- */
     let isMuted = false;
-    let isActiveSession = false;
     let audioEl = null;
-    let audioCtx = null;
-    let melodyTimeout = null;
-    let noteIdx = 0;
-
-    const notes = {
-      E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00,
-      B4: 493.88, C5: 523.25, D5: 587.33
-    };
-
-    // Classic "Jingle Bells" chorus melody
-    const jingleBells = [
-      ['E4', 0.28], ['E4', 0.28], ['E4', 0.56],
-      ['E4', 0.28], ['E4', 0.28], ['E4', 0.56],
-      ['E4', 0.28], ['G4', 0.28], ['C5', 0.34], ['D5', 0.22], ['E5' || 'C5', 0.75],
-      ['F5' || 'F4', 0.28], ['F4', 0.28], ['F4', 0.34], ['F4', 0.22],
-      ['F4', 0.28], ['E4', 0.28], ['E4', 0.28], ['E4', 0.16], ['E4', 0.16],
-      ['E4', 0.28], ['D4' || 'D5', 0.28], ['D5', 0.28], ['C5', 0.28], ['D5', 0.56], ['G4', 0.56]
-    ];
-
-    const bellNotes = {
-      G4: 392.00, A4: 440.00, B4: 493.88, C5: 523.25,
-      D5: 587.33, E5: 659.25, F5: 698.46
-    };
-
-    const jingleSong = [
-      ['E5', 0.28], ['E5', 0.28], ['E5', 0.56],
-      ['E5', 0.28], ['E5', 0.28], ['E5', 0.56],
-      ['E5', 0.28], ['G5' || 'G4', 0.28], ['C5', 0.34], ['D5', 0.22], ['E5', 0.78],
-      ['F5', 0.28], ['F5', 0.28], ['F5', 0.34], ['F5', 0.22],
-      ['F5', 0.28], ['E5', 0.28], ['E5', 0.28], ['E5', 0.16], ['E5', 0.16],
-      ['E5', 0.28], ['D5', 0.28], ['D5', 0.28], ['C5', 0.28], ['D5', 0.56], ['G4', 0.56]
-    ];
 
     function updateMuteButton() {
       const btn = document.getElementById('muteBtn');
@@ -1006,67 +1098,29 @@
       }
     }
 
-    function playNextSynthNote() {
-      clearTimeout(melodyTimeout);
-      if (isMuted || !isActiveSession || document.hidden) return;
-
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
+    function ensureAudioElement() {
+      if (!CUSTOM_SONG_URL || CUSTOM_SONG_URL.trim() === "") return null;
+      if (!audioEl) {
+        audioEl = new Audio(CUSTOM_SONG_URL.trim());
+        audioEl.loop = true;
+        audioEl.preload = "auto";
       }
-
-      const [note, dur] = jingleSong[noteIdx];
-      const freq = bellNotes[note] || 523.25;
-
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-
-      gain.gain.setValueAtTime(0.11, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      osc.start();
-      osc.stop(audioCtx.currentTime + dur);
-
-      noteIdx = (noteIdx + 1) % jingleSong.length;
-      melodyTimeout = setTimeout(playNextSynthNote, dur * 1050);
+      return audioEl;
     }
 
     function startSong() {
       if (isMuted || document.hidden) return;
-      isActiveSession = true;
-
-      if (CUSTOM_SONG_URL && CUSTOM_SONG_URL.trim() !== "") {
-        if (!audioEl) {
-          audioEl = new Audio(CUSTOM_SONG_URL.trim());
-          audioEl.loop = true;
-          audioEl.preload = "auto";
-        }
-        audioEl.muted = false;
-        audioEl.play().catch(() => {});
-      } else {
-        playNextSynthNote();
-      }
+      const el = ensureAudioElement();
+      if (!el) return;
+      el.muted = false;
+      el.play().catch(() => {});
     }
 
     function stopSong() {
-      isActiveSession = false;
-      clearTimeout(melodyTimeout);
-
       if (audioEl) {
         try {
           audioEl.pause();
         } catch (_) {}
-      }
-      if (audioCtx && audioCtx.state === 'running') {
-        audioCtx.suspend().catch(() => {});
       }
     }
 
@@ -1074,7 +1128,6 @@
       if (e) e.stopPropagation();
       isMuted = !isMuted;
       updateMuteButton();
-
       if (isMuted) {
         if (audioEl) audioEl.muted = true;
         stopSong();
@@ -1098,13 +1151,10 @@
       updateMuteButton();
       startSong();
     });
-    document.addEventListener('pointerdown', () => {
-      if (!isMuted && !isActiveSession && !document.hidden) {
+    document.addEventListener('pointerdown', (e) => {
+      createSparkle(e.clientX || W / 2, e.clientY || H / 2);
+      if (!isMuted && !document.hidden) {
         startSong();
-      } else if (!isMuted && audioCtx && audioCtx.state === 'suspended' && !document.hidden) {
-        audioCtx.resume().then(() => {
-          if (!CUSTOM_SONG_URL) playNextSynthNote();
-        }).catch(() => {});
       }
     }, { passive: true });
 
@@ -1198,4 +1248,4 @@
     bindTap('muteBtn', toggleMute);
   </script>
 </body>
-</html>
+  </html>
