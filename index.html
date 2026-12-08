@@ -391,183 +391,6 @@
       padding: 16px;
     }
 
-    .snowman-scene {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      touch-action: manipulation;
-      padding: 20px;
-      z-index: 30;
-      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
-    }
-    .snowman-scene.hidden {
-      transform: scale(0.1) rotate(25deg);
-      opacity: 0;
-      pointer-events: none;
-      display: none;
-    }
-
-    .snowman-wrapper {
-      position: relative;
-      display: flex;
-      align-items: center;
-      will-change: transform;
-      animation: floatGentle 3.2s ease-in-out infinite;
-    }
-    @keyframes floatGentle {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(0, -6px, 0); }
-    }
-
-    .snowman {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-    }
-    .hat-top {
-      width: 44px;
-      height: 34px;
-      background: #1e293b;
-      border-radius: 5px 5px 0 0;
-      position: relative;
-    }
-    .hat-band {
-      position: absolute;
-      bottom: 4px;
-      width: 100%;
-      height: 7px;
-      background: #dc2626;
-    }
-    .hat-brim {
-      width: 68px;
-      height: 9px;
-      background: #0f172a;
-      border-radius: 99px;
-      margin-bottom: -4px;
-      z-index: 2;
-    }
-    .head {
-      width: 66px;
-      height: 66px;
-      background: radial-gradient(circle at 35% 35%, #ffffff, #e2e8f0);
-      border-radius: 50%;
-      position: relative;
-      box-shadow: inset -6px -6px 12px rgba(0,0,0,0.1);
-      z-index: 1;
-    }
-    .eye {
-      width: 7px;
-      height: 7px;
-      background: #0f172a;
-      border-radius: 50%;
-      position: absolute;
-      top: 22px;
-    }
-    .eye.left { left: 19px; }
-    .eye.right { right: 19px; }
-    .carrot {
-      width: 0;
-      height: 0;
-      border-top: 5px solid transparent;
-      border-bottom: 5px solid transparent;
-      border-left: 22px solid #f97316;
-      position: absolute;
-      top: 31px;
-      left: 31px;
-      border-radius: 2px;
-    }
-    .smile {
-      width: 24px;
-      height: 10px;
-      border-bottom: 3px dotted #0f172a;
-      border-radius: 50%;
-      position: absolute;
-      bottom: 14px;
-      left: 21px;
-    }
-    .scarf {
-      width: 58px;
-      height: 14px;
-      background: #dc2626;
-      border-radius: 8px;
-      margin-top: -6px;
-      z-index: 3;
-      position: relative;
-      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
-    }
-    .scarf-tail {
-      width: 14px;
-      height: 34px;
-      background: #b91c1c;
-      border-radius: 4px;
-      position: absolute;
-      right: 10px;
-      top: 10px;
-      transform: rotate(-10deg);
-    }
-    .belly {
-      width: 96px;
-      height: 92px;
-      background: radial-gradient(circle at 35% 35%, #ffffff, #cbd5e1);
-      border-radius: 50%;
-      margin-top: -8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      box-shadow: inset -8px -8px 15px rgba(0,0,0,0.12);
-    }
-    .btn-dot {
-      width: 8px;
-      height: 8px;
-      background: #1e293b;
-      border-radius: 50%;
-    }
-    .base-ball {
-      width: 124px;
-      height: 112px;
-      background: radial-gradient(circle at 35% 35%, #ffffff, #cbd5e1);
-      border-radius: 50%;
-      margin-top: -16px;
-      box-shadow: 0 10px 20px rgba(0,0,0,0.25);
-    }
-
-    .wood-sign {
-      background: linear-gradient(135deg, #92400e, #78350f);
-      border: 3px solid #fef08a;
-      border-radius: 12px;
-      padding: 12px 18px;
-      margin-left: -14px;
-      margin-top: 20px;
-      color: #fff;
-      text-align: center;
-      box-shadow: 0 8px 18px rgba(0,0,0,0.4);
-      transform: rotate(-4deg);
-      animation: signWiggle 2.4s ease-in-out infinite alternate;
-      position: relative;
-      z-index: 4;
-    }
-    @keyframes signWiggle {
-      from { transform: rotate(-5deg) scale(1); }
-      to { transform: rotate(2deg) scale(1.03); }
-    }
-    .wood-sign .title {
-      font-family: 'Great Vibes', cursive;
-      font-size: 32px;
-      color: #fef08a;
-      line-height: 1.1;
-    }
-    .wood-sign .sub {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: #fde68a;
-      margin-top: 3px;
-    }
     .tap-hint {
       margin-top: 16px;
       background: rgba(255, 255, 255, 0.18);
@@ -869,6 +692,162 @@
       gap: 10px;
       z-index: 40;
     }
+  
+    /* Santa Arrival & Drop Gift */
+    .santa-drop-wrap {
+      position: fixed;
+      top: 14%;
+      left: -260px;
+      z-index: 32;
+      pointer-events: none;
+      will-change: transform, opacity;
+      opacity: 0;
+    }
+    .santa-drop-wrap.active {
+      animation: santaFlyAcross 3.2s cubic-bezier(0.22, 0.78, 0.36, 1) forwards;
+    }
+    .santa-drop-sleigh {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 32px;
+      white-space: nowrap;
+      filter: drop-shadow(0 0 12px rgba(254, 240, 138, 0.85));
+      animation: sleighBounce 0.85s ease-in-out infinite alternate;
+    }
+    @keyframes santaFlyAcross {
+      0% {
+        transform: translate3d(0, 10px, 0) rotate(-4deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      50% {
+        transform: translate3d(calc(50vw + 90px), -18px, 0) rotate(3deg);
+        opacity: 1;
+      }
+      88% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(calc(100vw + 260px), -8px, 0) rotate(2deg);
+        opacity: 0;
+      }
+    }
+
+    /* Dropped Gift Box on Snow */
+    .dropped-gift-scene {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      padding: 20px;
+      z-index: 30;
+      opacity: 0;
+      transform: translate3d(0, -240px, 0) scale(0.75);
+      pointer-events: none;
+      transition: transform 0.65s cubic-bezier(0.22, 1.35, 0.36, 1), opacity 0.35s ease;
+    }
+    .dropped-gift-scene.landed {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      pointer-events: auto;
+    }
+    .dropped-gift-scene.hidden {
+      opacity: 0;
+      transform: scale(0.2) translate3d(0, 40px, 0);
+      pointer-events: none;
+      display: none;
+    }
+
+    .gift-hero-box {
+      position: relative;
+      width: 126px;
+      height: 112px;
+      background: linear-gradient(145deg, #ef4444, #991b1b);
+      border: 2.5px solid #fef08a;
+      border-radius: 12px;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.48), 0 0 24px rgba(250, 204, 21, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+      animation: giftIdleBounce 2.2s ease-in-out infinite;
+    }
+    .gift-hero-box.landed-bounce {
+      animation: giftLandImpact 0.55s ease-out, giftIdleBounce 2.2s ease-in-out 0.55s infinite;
+    }
+    @keyframes giftLandImpact {
+      0% { transform: scaleY(0.82) scaleX(1.12); }
+      45% { transform: scaleY(1.08) scaleX(0.95); }
+      100% { transform: scaleY(1) scaleX(1); }
+    }
+    @keyframes giftIdleBounce {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+      50% { transform: translate3d(0, -8px, 0) rotate(2deg); }
+    }
+
+    .gift-hero-lid {
+      position: absolute;
+      top: -16px;
+      left: -6px;
+      right: -6px;
+      height: 28px;
+      background: linear-gradient(145deg, #dc2626, #7f1d1d);
+      border: 2.5px solid #fef08a;
+      border-radius: 8px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+    }
+    .dropped-gift-scene.opening .gift-hero-lid {
+      transform: translate3d(0, -48px, 0) rotate(-18deg);
+      opacity: 0;
+    }
+
+    .gift-ribbon-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      background: linear-gradient(180deg, #fef08a, #eab308);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .gift-ribbon-h {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      transform: translateY(-50%);
+      height: 20px;
+      background: linear-gradient(90deg, #fef08a, #eab308);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .gift-bow {
+      position: relative;
+      z-index: 4;
+      font-size: 34px;
+      margin-top: -116px;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+    }
+    .gift-tag {
+      margin-top: 22px;
+      background: linear-gradient(135deg, #92400e, #78350f);
+      border: 2px solid #fef08a;
+      color: #fef08a;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
   </style>
 </head>
 <body>
@@ -935,40 +914,29 @@
   <!-- Creator Credit in Bottom Right Corner -->
   <div class="creator-credit"><span id="creditPrefix">Made by</span> <span>Chamidu Dilshan</span> · <a id="contactLink" href="https://wa.me/94768864772?text=Hi" target="_blank" rel="noopener noreferrer">Contact creator</a></div>
 
+  <!-- Santa Flying In & Dropping Gift on Load -->
+  <div class="santa-drop-wrap" id="santaDropWrap">
+    <div class="santa-drop-sleigh">🦌💫🛷🎅🎁✨</div>
+  </div>
+
   <!-- Main Interactive Stage -->
   <div class="stage">
 
-    <!-- STEP 1: SNOWMAN -->
-    <div class="snowman-scene" id="snowmanScene" role="button" tabindex="0">
-      <div class="snowman-wrapper">
-        <div class="snowman">
-          <div class="hat-top"><div class="hat-band"></div></div>
-          <div class="hat-brim"></div>
-          <div class="head">
-            <div class="eye left"></div>
-            <div class="eye right"></div>
-            <div class="carrot"></div>
-            <div class="smile"></div>
-          </div>
-          <div class="scarf"><div class="scarf-tail"></div></div>
-          <div class="belly">
-            <div class="btn-dot"></div>
-            <div class="btn-dot"></div>
-            <div class="btn-dot"></div>
-          </div>
-          <div class="base-ball"></div>
-        </div>
-
-        <div class="wood-sign">
-          <div class="title" id="signTitle">For You</div>
-          <div class="sub" id="signSub">Special Delivery 🎄</div>
-        </div>
+    <!-- STEP 1: DROPPED GIFT BOX -->
+    <div class="dropped-gift-scene" id="giftScene" role="button" tabindex="0">
+      <div class="gift-hero-box" id="giftHeroBox">
+        <div class="gift-hero-lid"></div>
+        <div class="gift-ribbon-v"></div>
+        <div class="gift-ribbon-h"></div>
       </div>
+      <div class="gift-bow">🎀</div>
+      <div class="gift-tag" id="giftTag">🎅 Santa's Delivery · 🎄 For You</div>
+
       <div class="lang-switcher" id="langSwitcher" role="group" aria-label="Language Switcher">
         <button type="button" class="lang-btn active" id="btnEn" data-lang="en">English</button>
         <button type="button" class="lang-btn" id="btnSi" data-lang="si">සිංහල</button>
       </div>
-      <div class="tap-hint" id="tapHint">✨ Tap the Snowman to Open ✨</div>
+      <div class="tap-hint" id="tapHint">✨ Tap the Gift Box to Open ✨</div>
     </div>
 
     <!-- STEP 2: 3D ENVELOPE & CARD -->
@@ -1235,9 +1203,8 @@
     const TRANSLATIONS = {
       en: {
         pageTitle: "🎄 Merry Christmas! ✨",
-        signTitle: "For You",
-        signSub: "Special Delivery 🎄",
-        tapHint: "✨ Tap the Snowman to Open ✨",
+        giftTag: "🎅 Santa's Delivery · 🎄 For You",
+        tapHint: "✨ Tap the Gift Box to Open ✨",
         postBadge: "❄️ NORTH POLE EXPRESS ❄️",
         toLabel: "A Special Christmas Wish For:",
         displayTo: "My Dear Friend",
@@ -1261,9 +1228,8 @@
       },
       si: {
         pageTitle: "🎄 සුබ නත්තලක්! ✨",
-        signTitle: "ඔයාට",
-        signSub: "විශේෂ තෑග්ගක් 🎄",
-        tapHint: "✨ විවෘත කිරීමට Snowman මත Tap කරන්න ✨",
+        giftTag: "🎅 නත්තල් සීයාගේ තෑග්ග · 🎄 ඔයාට",
+        tapHint: "✨ තෑගි පෙට්ටිය විවෘත කිරීමට Tap කරන්න ✨",
         postBadge: "❄️ උතුරු ධ්‍රැව තැපෑල ❄️",
         toLabel: "විශේෂ නත්තල් සුබ පැතුම:",
         displayTo: "ආදරණීය මිතුරාට / මිතුරියට",
@@ -1289,7 +1255,9 @@
 
     let currentLang = "en";
 
-    const snowmanScene = document.getElementById('snowmanScene');
+    const santaDropWrap = document.getElementById('santaDropWrap');
+    const giftScene = document.getElementById('giftScene');
+    const giftHeroBox = document.getElementById('giftHeroBox');
     const envelopeScene = document.getElementById('envelopeScene');
     const envelope3d = document.getElementById('envelope3d');
     const stepBtn = document.getElementById('stepBtn');
@@ -1299,6 +1267,8 @@
     const btnSi = document.getElementById('btnSi');
 
     let envState = 0; // 0 = front, 1 = flipped (closed), 2 = opened (card out)
+    let dropTimer = null;
+    let bounceTimer = null;
 
     function getStepButtonLabel() {
       const t = TRANSLATIONS[currentLang];
@@ -1317,8 +1287,7 @@
       btnEn.classList.toggle("active", currentLang === "en");
       btnSi.classList.toggle("active", currentLang === "si");
 
-      document.getElementById("signTitle").textContent = t.signTitle;
-      document.getElementById("signSub").textContent = t.signSub;
+      document.getElementById("giftTag").textContent = t.giftTag;
       document.getElementById("tapHint").textContent = t.tapHint;
       document.getElementById("postBadge").textContent = t.postBadge;
       document.getElementById("toLabel").textContent = t.toLabel;
@@ -1392,19 +1361,51 @@
     }
 
     /* =====================================================================
-       INTERACTIVE FLOW: SNOWMAN -> ENVELOPE -> FLIP & OPEN
+       SANTA ARRIVAL -> DROP GIFT BOX -> OPEN GIFT -> ENVELOPE
        ===================================================================== */
-    function openSnowman() {
-      playCustomAudioIfReady();
-      const rect = snowmanScene.getBoundingClientRect();
-      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 40);
+    function startSantaGiftDrop() {
+      clearTimeout(dropTimer);
+      clearTimeout(bounceTimer);
 
-      snowmanScene.classList.add('hidden');
-      envelopeScene.classList.add('active');
-      envState = 0;
+      giftScene.classList.remove('hidden', 'landed', 'opening');
+      giftHeroBox.classList.remove('landed-bounce');
+      envelopeScene.classList.remove('active');
       envelope3d.classList.remove('flipped', 'opened');
       resetTypewriter();
+      envState = 0;
       stepBtn.textContent = getStepButtonLabel();
+
+      santaDropWrap.classList.remove('active');
+      void santaDropWrap.offsetWidth;
+      santaDropWrap.classList.add('active');
+
+      // Santa drops the gift box midway across the screen
+      dropTimer = setTimeout(() => {
+        giftScene.classList.add('landed');
+        bounceTimer = setTimeout(() => {
+          giftHeroBox.classList.add('landed-bounce');
+          const rect = giftHeroBox.getBoundingClientRect();
+          spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 24);
+        }, 520);
+      }, 1350);
+    }
+
+    function openGiftBox() {
+      if (!giftScene.classList.contains('landed') || giftScene.classList.contains('opening')) return;
+      playCustomAudioIfReady();
+      giftScene.classList.add('opening');
+
+      const rect = giftScene.getBoundingClientRect();
+      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 44);
+
+      setTimeout(() => {
+        giftScene.classList.add('hidden');
+        envelopeScene.classList.add('active');
+        envState = 0;
+        envelope3d.classList.remove('flipped', 'opened');
+        resetTypewriter();
+        stepBtn.textContent = getStepButtonLabel();
+      }, 360);
     }
 
     function advanceEnvelope() {
@@ -1429,19 +1430,14 @@
     }
 
     function replayAll() {
-      envState = 0;
-      envelope3d.classList.remove('opened', 'flipped');
-      resetTypewriter();
-      envelopeScene.classList.remove('active');
-      snowmanScene.classList.remove('hidden');
-      stepBtn.textContent = getStepButtonLabel();
+      startSantaGiftDrop();
     }
 
-    snowmanScene.addEventListener('click', openSnowman);
-    snowmanScene.addEventListener('keydown', (e) => {
+    giftScene.addEventListener('click', openGiftBox);
+    giftScene.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        openSnowman();
+        openGiftBox();
       }
     });
 
@@ -1468,6 +1464,7 @@
     initEnvironment();
     addOrnaments();
     renderBg();
+    startSantaGiftDrop();
   </script>
 </body>
 </html>
