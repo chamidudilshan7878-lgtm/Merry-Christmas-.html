@@ -38,7 +38,6 @@
       position: relative;
     }
 
-    /* Canvases for Stars, Snow & Magic Particles */
     #bgCanvas, #fxCanvas {
       position: fixed;
       top: 0;
@@ -50,7 +49,6 @@
     #bgCanvas { z-index: 1; }
     #fxCanvas { z-index: 35; }
 
-    /* Aurora Borealis Glow */
     .aurora {
       position: fixed;
       top: -10%;
@@ -68,7 +66,6 @@
       100% { transform: translateX(5%) scaleY(1.25); opacity: 0.95; }
     }
 
-    /* Moon */
     .moon {
       position: fixed;
       top: 7%;
@@ -87,7 +84,6 @@
       to { transform: scale(1.05); }
     }
 
-    /* Flying Santa Sleigh */
     .santa-sleigh {
       position: fixed;
       top: 13%;
@@ -107,7 +103,6 @@
       100% { transform: translateX(calc(100vw + 260px)) translateY(5px) rotate(3deg); opacity: 0; }
     }
 
-    /* Top Control Buttons */
     .top-bar {
       position: fixed;
       top: 14px;
@@ -133,8 +128,32 @@
       transition: transform 0.2s, background 0.2s;
     }
     .icon-btn:active { transform: scale(0.94); }
+    .icon-btn.muted {
+      background: rgba(220, 38, 38, 0.35);
+      border-color: rgba(248, 113, 113, 0.6);
+    }
 
-    /* Ground & Snow Hills */
+    /* Small Corner Credit */
+    .creator-credit {
+      position: fixed;
+      bottom: 8px;
+      right: 12px;
+      z-index: 55;
+      font-size: 10.5px;
+      letter-spacing: 0.4px;
+      color: rgba(15, 23, 42, 0.72);
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(4px);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      pointer-events: none;
+    }
+    .creator-credit span {
+      font-weight: 600;
+      color: #7f1d1d;
+    }
+
     .ground-back {
       position: fixed;
       bottom: -25px;
@@ -159,7 +178,6 @@
       pointer-events: none;
     }
 
-    /* Christmas Trees */
     .tree {
       position: fixed;
       bottom: 65px;
@@ -218,7 +236,6 @@
       100% { opacity: 1; transform: scale(1.25); box-shadow: 0 0 10px currentColor; }
     }
 
-    /* Main Interactive Stage */
     .stage {
       position: fixed;
       inset: 0;
@@ -231,7 +248,6 @@
       padding: 16px;
     }
 
-    /* SCENE 1: SNOWMAN & SIGN */
     .snowman-scene {
       display: flex;
       flex-direction: column;
@@ -424,7 +440,6 @@
       50% { transform: scale(1.06); opacity: 1; }
     }
 
-    /* SCENE 2: 3D INTERACTIVE ENVELOPE & CARD */
     .envelope-scene {
       width: 100%;
       max-width: 420px;
@@ -676,61 +691,6 @@
       gap: 10px;
       z-index: 40;
     }
-
-    /* Customizer Modal */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      backdrop-filter: blur(6px);
-      z-index: 100;
-      display: none;
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-    }
-    .modal-overlay.open { display: flex; }
-    .modal-box {
-      background: #0f172a;
-      border: 1px solid rgba(250, 204, 21, 0.4);
-      border-radius: 16px;
-      padding: 20px;
-      width: 100%;
-      max-width: 360px;
-      color: #fff;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
-    }
-    .modal-box h3 { color: var(--gold); margin-bottom: 12px; font-size: 18px; }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 4px; }
-    .field input, .field textarea {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background: #1e293b;
-      color: #fff;
-      font-family: inherit;
-      font-size: 13px;
-    }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
-    .btn-primary {
-      background: #dc2626;
-      color: #fff;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-secondary {
-      background: #334155;
-      color: #fff;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
   </style>
 </head>
 <body>
@@ -742,10 +702,9 @@
   <canvas id="bgCanvas"></canvas>
   <canvas id="fxCanvas"></canvas>
 
-  <!-- Top Controls -->
+  <!-- Top Controls (Sound Mute Only) -->
   <div class="top-bar">
-    <button type="button" class="icon-btn" id="musicBtn">🔇 Music Off</button>
-    <button type="button" class="icon-btn" id="editBtn">✏️ Edit Names</button>
+    <button type="button" class="icon-btn" id="muteBtn">🔊 Sound Mute</button>
   </div>
 
   <!-- Background Trees -->
@@ -780,6 +739,9 @@
 
   <div class="ground-back"></div>
   <div class="ground-front"></div>
+
+  <!-- Creator Credit in Bottom Right Corner -->
+  <div class="creator-credit">Made by <span>Chamidu Dilshan Don</span></div>
 
   <!-- Main Interactive Stage -->
   <div class="stage">
@@ -816,7 +778,7 @@
     <!-- STEP 2: 3D ENVELOPE & CARD -->
     <div class="envelope-scene" id="envelopeScene">
       <div class="envelope-3d" id="envelope3d" role="button" tabindex="0">
-        
+
         <div class="env-front">
           <div class="env-header">
             <div class="post-badge">❄️ NORTH POLE EXPRESS ❄️</div>
@@ -825,7 +787,7 @@
           <div class="env-address">
             <div class="to-label">A Special Christmas Wish For:</div>
             <div class="to-name" id="displayTo">My Dear Friend</div>
-            <div class="from-label">From: <strong id="displayFrom">𝐂𝐇𝐀𝐌𝐈𝐃𝐔 𝐃𝐈𝐋𝐒𝐇𝐀𝐍</strong></div>
+            <div class="from-label">From: <strong id="displayFrom">Chamidu Dilshan Don</strong></div>
           </div>
           <div class="env-footer">
             <span>🎄 Dec 25</span>
@@ -844,7 +806,7 @@
               May your heart be filled with joy, your home with warmth, and your life with endless blessings this Christmas and throughout the New Year!
             </p>
             <div class="card-highlight">Wishing You Peace, Love & Happiness! 🎁</div>
-            <div class="card-sign" id="displaySign">~ 𝐂𝐇𝐀𝐌𝐈𝐃𝐔 𝐃𝐈𝐋𝐒𝐇𝐀𝐍</div>
+            <div class="card-sign" id="displaySign">~ Chamidu Dilshan Don</div>
           </div>
 
           <div class="pocket-left"></div>
@@ -862,30 +824,14 @@
 
   </div>
 
-  <!-- Personalize Modal -->
-  <div class="modal-overlay" id="editModal">
-    <div class="modal-box">
-      <h3>🎄 Customize Your Card</h3>
-      <div class="field">
-        <label>To (යවන කෙනාගේ නම):</label>
-        <input type="text" id="inputTo" value="My Dear Friend" />
-      </div>
-      <div class="field">
-        <label>From (ඔයාගේ නම):</label>
-        <input type="text" id="inputFrom" value="𝐂𝐇𝐀𝐌𝐈𝐃𝐔 𝐃𝐈𝐋𝐒𝐇𝐀𝐍" />
-      </div>
-      <div class="field">
-        <label>Christmas Message:</label>
-        <textarea id="inputMsg" rows="3">May your heart be filled with joy, your home with warmth, and your life with endless blessings this Christmas and throughout the New Year!</textarea>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn-secondary" id="cancelEditBtn">Cancel</button>
-        <button type="button" class="btn-primary" id="saveEditBtn">Save</button>
-      </div>
-    </div>
-  </div>
-
   <script>
+    /* =====================================================================
+       CUSTOM SONG SETTING:
+       ඔයාට ඕනේ MP3 සිංදුවක link එකක් මෙතන "..." ඇතුළේ දාන්න.
+       (හිස්ව තැබුවොත් Jingle Bells melody එක play වෙයි)
+       ===================================================================== */
+    const CUSTOM_SONG_URL = "";
+
     /* --- 1. ADD BLINKING TREE LIGHTS --- */
     function decorateTree(treeId) {
       const tree = document.getElementById(treeId);
@@ -1011,7 +957,158 @@
     }
     animate();
 
-    /* --- 3. INTERACTIVE SEQUENCE FLOW --- */
+    /* --- 3. JINGLE BELLS AUDIO ENGINE (AUTOPLAY + MUTE + STOP ON LEAVE) --- */
+    let isMuted = false;
+    let isActiveSession = false;
+    let audioEl = null;
+    let audioCtx = null;
+    let melodyTimeout = null;
+    let noteIdx = 0;
+
+    const notes = {
+      E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00,
+      B4: 493.88, C5: 523.25, D5: 587.33
+    };
+
+    // Classic "Jingle Bells" chorus melody
+    const jingleBells = [
+      ['E4', 0.28], ['E4', 0.28], ['E4', 0.56],
+      ['E4', 0.28], ['E4', 0.28], ['E4', 0.56],
+      ['E4', 0.28], ['G4', 0.28], ['C5', 0.34], ['D5', 0.22], ['E5' || 'C5', 0.75],
+      ['F5' || 'F4', 0.28], ['F4', 0.28], ['F4', 0.34], ['F4', 0.22],
+      ['F4', 0.28], ['E4', 0.28], ['E4', 0.28], ['E4', 0.16], ['E4', 0.16],
+      ['E4', 0.28], ['D4' || 'D5', 0.28], ['D5', 0.28], ['C5', 0.28], ['D5', 0.56], ['G4', 0.56]
+    ];
+
+    const bellNotes = {
+      G4: 392.00, A4: 440.00, B4: 493.88, C5: 523.25,
+      D5: 587.33, E5: 659.25, F5: 698.46
+    };
+
+    const jingleSong = [
+      ['E5', 0.28], ['E5', 0.28], ['E5', 0.56],
+      ['E5', 0.28], ['E5', 0.28], ['E5', 0.56],
+      ['E5', 0.28], ['G5' || 'G4', 0.28], ['C5', 0.34], ['D5', 0.22], ['E5', 0.78],
+      ['F5', 0.28], ['F5', 0.28], ['F5', 0.34], ['F5', 0.22],
+      ['F5', 0.28], ['E5', 0.28], ['E5', 0.28], ['E5', 0.16], ['E5', 0.16],
+      ['E5', 0.28], ['D5', 0.28], ['D5', 0.28], ['C5', 0.28], ['D5', 0.56], ['G4', 0.56]
+    ];
+
+    function updateMuteButton() {
+      const btn = document.getElementById('muteBtn');
+      if (!btn) return;
+      if (isMuted) {
+        btn.textContent = '🔇 Sound Mute';
+        btn.classList.add('muted');
+      } else {
+        btn.textContent = '🔊 Sound Mute';
+        btn.classList.remove('muted');
+      }
+    }
+
+    function playNextSynthNote() {
+      clearTimeout(melodyTimeout);
+      if (isMuted || !isActiveSession || document.hidden) return;
+
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+
+      const [note, dur] = jingleSong[noteIdx];
+      const freq = bellNotes[note] || 523.25;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.11, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+
+      noteIdx = (noteIdx + 1) % jingleSong.length;
+      melodyTimeout = setTimeout(playNextSynthNote, dur * 1050);
+    }
+
+    function startSong() {
+      if (isMuted || document.hidden) return;
+      isActiveSession = true;
+
+      if (CUSTOM_SONG_URL && CUSTOM_SONG_URL.trim() !== "") {
+        if (!audioEl) {
+          audioEl = new Audio(CUSTOM_SONG_URL.trim());
+          audioEl.loop = true;
+          audioEl.preload = "auto";
+        }
+        audioEl.muted = false;
+        audioEl.play().catch(() => {});
+      } else {
+        playNextSynthNote();
+      }
+    }
+
+    function stopSong() {
+      isActiveSession = false;
+      clearTimeout(melodyTimeout);
+
+      if (audioEl) {
+        try {
+          audioEl.pause();
+        } catch (_) {}
+      }
+      if (audioCtx && audioCtx.state === 'running') {
+        audioCtx.suspend().catch(() => {});
+      }
+    }
+
+    function toggleMute(e) {
+      if (e) e.stopPropagation();
+      isMuted = !isMuted;
+      updateMuteButton();
+
+      if (isMuted) {
+        if (audioEl) audioEl.muted = true;
+        stopSong();
+      } else {
+        if (audioEl) audioEl.muted = false;
+        startSong();
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopSong();
+      } else if (!isMuted) {
+        startSong();
+      }
+    });
+    window.addEventListener('pagehide', stopSong);
+    window.addEventListener('blur', stopSong);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateMuteButton();
+      startSong();
+    });
+    document.addEventListener('pointerdown', () => {
+      if (!isMuted && !isActiveSession && !document.hidden) {
+        startSong();
+      } else if (!isMuted && audioCtx && audioCtx.state === 'suspended' && !document.hidden) {
+        audioCtx.resume().then(() => {
+          if (!CUSTOM_SONG_URL) playNextSynthNote();
+        }).catch(() => {});
+      }
+    }, { passive: true });
+
+    /* --- 4. INTERACTIVE SEQUENCE FLOW --- */
     let envState = 0;
     let autoTimer = null;
     let magicStarted = false;
@@ -1030,7 +1127,7 @@
       magicStarted = true;
 
       createBurst(W / 2, H / 2, 75);
-      try { if (!isMusicPlaying) startMusic(); } catch (_) {}
+      if (!isMuted) startSong();
 
       const snowman = document.getElementById('snowmanScene');
       const envScene = document.getElementById('envelopeScene');
@@ -1084,95 +1181,7 @@
       btn.textContent = '🔄 Flip Envelope';
     }
 
-    /* --- 4. BUILT-IN CHRISTMAS MELODY (WEB AUDIO API) --- */
-    let audioCtx = null;
-    let isMusicPlaying = false;
-    let melodyTimeout = null;
-
-    const notes = {
-      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23,
-      G4: 392.00, A4: 440.00, B4: 493.88, C5: 523.25, D5: 587.33
-    };
-
-    const song = [
-      ['D4', 0.35], ['G4', 0.35], ['G4', 0.18], ['A4', 0.18], ['G4', 0.18], ['F4', 0.18],
-      ['E4', 0.35], ['E4', 0.35], ['E4', 0.35],
-      ['A4', 0.35], ['A4', 0.18], ['B4', 0.18], ['A4', 0.18], ['G4', 0.18],
-      ['F4', 0.35], ['D4', 0.35], ['D4', 0.35],
-      ['B4', 0.35], ['B4', 0.18], ['C5', 0.18], ['B4', 0.18], ['A4', 0.18],
-      ['G4', 0.35], ['E4', 0.35], ['D4', 0.18], ['D4', 0.18],
-      ['E4', 0.35], ['A4', 0.35], ['F4', 0.35], ['G4', 0.7]
-    ];
-
-    let noteIdx = 0;
-
-    function playNextNote() {
-      if (!isMusicPlaying) return;
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-
-      const [note, dur] = song[noteIdx];
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(notes[note], audioCtx.currentTime);
-
-      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      osc.start();
-      osc.stop(audioCtx.currentTime + dur);
-
-      noteIdx = (noteIdx + 1) % song.length;
-      melodyTimeout = setTimeout(playNextNote, dur * 1050);
-    }
-
-    function startMusic() {
-      isMusicPlaying = true;
-      document.getElementById('musicBtn').textContent = '🎵 Music On';
-      playNextNote();
-    }
-
-    function toggleMusic(e) {
-      if (e) e.stopPropagation();
-      if (isMusicPlaying) {
-        isMusicPlaying = false;
-        clearTimeout(melodyTimeout);
-        document.getElementById('musicBtn').textContent = '🔇 Music Off';
-      } else {
-        startMusic();
-      }
-    }
-
-    /* --- 5. CUSTOMIZATION MODAL --- */
-    function openModal(e) {
-      if (e) e.stopPropagation();
-      document.getElementById('editModal').classList.add('open');
-    }
-    function closeModal(e) {
-      if (e) e.stopPropagation();
-      document.getElementById('editModal').classList.remove('open');
-    }
-    function saveCustomization(e) {
-      if (e) e.stopPropagation();
-      const to = document.getElementById('inputTo').value.trim() || 'My Dear Friend';
-      const from = document.getElementById('inputFrom').value.trim() || '𝐂𝐇𝐀𝐌𝐈𝐃𝐔 𝐃𝐈𝐋𝐒𝐇𝐀𝐍';
-      const msg = document.getElementById('inputMsg').value.trim();
-
-      document.getElementById('displayTo').textContent = to;
-      document.getElementById('displayFrom').textContent = from;
-      document.getElementById('displaySign').textContent = '~ ' + from;
-      if (msg) document.getElementById('displayMsg').textContent = msg;
-      closeModal();
-    }
-
-    /* --- 6. BIND EVENTS --- */
+    /* --- 5. BIND EVENTS --- */
     function bindTap(id, handler) {
       const el = document.getElementById(id);
       if (!el) return;
@@ -1186,10 +1195,7 @@
     bindTap('envelope3d', advanceEnvelope);
     bindTap('stepBtn', advanceEnvelope);
     bindTap('replayBtn', resetScene);
-    bindTap('musicBtn', toggleMusic);
-    bindTap('editBtn', openModal);
-    bindTap('cancelEditBtn', closeModal);
-    bindTap('saveEditBtn', saveCustomization);
+    bindTap('muteBtn', toggleMute);
   </script>
 </body>
 </html>
