@@ -170,6 +170,37 @@
       gap: 8px;
       flex-wrap: wrap;
     }
+    .lang-switcher {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.52);
+      border: 1px solid rgba(254, 240, 138, 0.45);
+      padding: 5px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      z-index: 35;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #e2e8f0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+    }
+    .lang-btn:active { transform: scale(0.95); }
+    .lang-btn.active {
+      background: linear-gradient(135deg, #facc15, #eab308);
+      color: #0f172a;
+      box-shadow: 0 2px 8px rgba(250, 204, 21, 0.4);
+    }
     .icon-btn {
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.28);
@@ -902,7 +933,7 @@
   <div class="gift-box gift-2"></div>
 
   <!-- Creator Credit in Bottom Right Corner -->
-  <div class="creator-credit">Made by <span>Chamidu Dilshan</span> · <a href="https://wa.me/94768864772?text=Hi" target="_blank" rel="noopener noreferrer">Contact creator</a></div>
+  <div class="creator-credit"><span id="creditPrefix">Made by</span> <span>Chamidu Dilshan</span> · <a id="contactLink" href="https://wa.me/94768864772?text=Hi" target="_blank" rel="noopener noreferrer">Contact creator</a></div>
 
   <!-- Main Interactive Stage -->
   <div class="stage">
@@ -929,11 +960,15 @@
         </div>
 
         <div class="wood-sign">
-          <div class="title">For You</div>
-          <div class="sub">Special Delivery 🎄</div>
+          <div class="title" id="signTitle">For You</div>
+          <div class="sub" id="signSub">Special Delivery 🎄</div>
         </div>
       </div>
-      <div class="tap-hint">✨ Tap the Snowman to Open ✨</div>
+      <div class="lang-switcher" id="langSwitcher" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-btn active" id="btnEn" data-lang="en">English</button>
+        <button type="button" class="lang-btn" id="btnSi" data-lang="si">සිංහල</button>
+      </div>
+      <div class="tap-hint" id="tapHint">✨ Tap the Snowman to Open ✨</div>
     </div>
 
     <!-- STEP 2: 3D ENVELOPE & CARD -->
@@ -942,17 +977,17 @@
 
         <div class="env-front">
           <div class="env-header">
-            <div class="post-badge">❄️ NORTH POLE EXPRESS ❄️</div>
+            <div class="post-badge" id="postBadge">❄️ NORTH POLE EXPRESS ❄️</div>
             <div class="stamp">🎅<span>2026</span></div>
           </div>
           <div class="env-address">
-            <div class="to-label">A Special Christmas Wish For:</div>
+            <div class="to-label" id="toLabel">A Special Christmas Wish For:</div>
             <div class="to-name" id="displayTo">My Dear Friend</div>
-            <div class="from-label">From: <strong id="displayFrom">Chamidu Dilshan</strong></div>
+            <div class="from-label"><span id="fromLabel">From:</span> <strong id="displayFrom">Chamidu Dilshan</strong></div>
           </div>
           <div class="env-footer">
             <span>🎄 Dec 25</span>
-            <span>Tap to Flip & Open ➔</span>
+            <span id="flipHint">Tap to Flip & Open ➔</span>
           </div>
         </div>
 
@@ -962,14 +997,14 @@
 
           <div class="greeting-card">
             <div class="card-top-decor">🎄✨❄️✨🎄</div>
-            <div class="card-heading">Merry Christmas!</div>
+            <div class="card-heading" id="cardHeading">Merry Christmas!</div>
             <p class="card-body" id="displayMsg"><span id="typedText"></span><span class="type-cursor" id="typeCursor"></span></p>
             <div class="wish-pill-row">
-              <span class="wish-pill">✨ Joy</span>
-              <span class="wish-pill">❄️ Peace</span>
-              <span class="wish-pill">🎁 Blessings</span>
+              <span class="wish-pill" id="pill1">✨ Joy</span>
+              <span class="wish-pill" id="pill2">❄️ Peace</span>
+              <span class="wish-pill" id="pill3">🎁 Blessings</span>
             </div>
-            <div class="card-highlight">Wishing You Magic & Happiness!</div>
+            <div class="card-highlight" id="cardHighlight">Wishing You Magic & Happiness!</div>
             <div class="card-sign" id="displaySign">~ Chamidu Dilshan</div>
           </div>
 
@@ -1013,7 +1048,8 @@
       isMuted = !isMuted;
       bgAudio.muted = isMuted;
       muteBtn.classList.toggle('muted', isMuted);
-      muteBtn.textContent = isMuted ? '🔇 Unmute' : '🔊 Mute';
+      const t = TRANSLATIONS[currentLang];
+      muteBtn.textContent = isMuted ? t.unmuteText : t.muteText;
       if (!isMuted) {
         bgAudio.play().catch(() => {});
       }
@@ -1194,22 +1230,152 @@
     }
 
     /* =====================================================================
+       BILINGUAL TRANSLATIONS (SINHALA & ENGLISH)
+       ===================================================================== */
+    const TRANSLATIONS = {
+      en: {
+        pageTitle: "🎄 Merry Christmas! ✨",
+        signTitle: "For You",
+        signSub: "Special Delivery 🎄",
+        tapHint: "✨ Tap the Snowman to Open ✨",
+        postBadge: "❄️ NORTH POLE EXPRESS ❄️",
+        toLabel: "A Special Christmas Wish For:",
+        displayTo: "My Dear Friend",
+        fromLabel: "From:",
+        flipHint: "Tap to Flip & Open ➔",
+        cardHeading: "Merry Christmas!",
+        cardMessage: "May your days be merry and bright, filled with warm laughter, cozy moments, and endless blessings!",
+        pill1: "✨ Joy",
+        pill2: "❄️ Peace",
+        pill3: "🎁 Blessings",
+        cardHighlight: "Wishing You Magic & Happiness!",
+        displaySign: "~ Chamidu Dilshan",
+        flipBtn: "🔄 Flip Envelope",
+        openBtn: "✉️ Open Card",
+        closeBtn: "📩 Close Card",
+        replayBtn: "↺ Replay",
+        muteText: "🔊 Mute",
+        unmuteText: "🔇 Unmute",
+        creditPrefix: "Made by",
+        contactCreator: "Contact creator"
+      },
+      si: {
+        pageTitle: "🎄 සුබ නත්තලක්! ✨",
+        signTitle: "ඔයාට",
+        signSub: "විශේෂ තෑග්ගක් 🎄",
+        tapHint: "✨ විවෘත කිරීමට Snowman මත Tap කරන්න ✨",
+        postBadge: "❄️ උතුරු ධ්‍රැව තැපෑල ❄️",
+        toLabel: "විශේෂ නත්තල් සුබ පැතුම:",
+        displayTo: "ආදරණීය මිතුරාට / මිතුරියට",
+        fromLabel: "සිට:",
+        flipHint: "හරවා විවෘත කිරීමට Tap කරන්න ➔",
+        cardHeading: "සුබ නත්තලක්!",
+        cardMessage: "ඔබේ දින සතුටින් සහ ආලෝකයෙන් පිරේවා! උණුසුම් සිනහව, සාමය සහ නොනවතින ආශිර්වාද ලැබේවා!",
+        pill1: "✨ සතුට",
+        pill2: "❄️ සාමය",
+        pill3: "🎁 ආශිර්වාද",
+        cardHighlight: "ප්‍රීතිමත් සහ සුබ නත්තලක් වේවා!",
+        displaySign: "~ චමිදු දිල්ශාන්",
+        flipBtn: "🔄 ලියුම් කවරය හරවන්න",
+        openBtn: "✉️ කාඩ්පත විවෘත කරන්න",
+        closeBtn: "📩 කාඩ්පත වසන්න",
+        replayBtn: "↺ නැවත මුල සිට",
+        muteText: "🔊 Mute",
+        unmuteText: "🔇 Unmute",
+        creditPrefix: "නිර්මාණය",
+        contactCreator: "නිර්මාණකරු සම්බන්ධ කරගන්න"
+      }
+    };
+
+    let currentLang = "en";
+
+    const snowmanScene = document.getElementById('snowmanScene');
+    const envelopeScene = document.getElementById('envelopeScene');
+    const envelope3d = document.getElementById('envelope3d');
+    const stepBtn = document.getElementById('stepBtn');
+    const replayBtn = document.getElementById('replayBtn');
+    const langSwitcher = document.getElementById('langSwitcher');
+    const btnEn = document.getElementById('btnEn');
+    const btnSi = document.getElementById('btnSi');
+
+    let envState = 0; // 0 = front, 1 = flipped (closed), 2 = opened (card out)
+
+    function getStepButtonLabel() {
+      const t = TRANSLATIONS[currentLang];
+      if (envState === 0) return t.flipBtn;
+      if (envState === 1) return t.openBtn;
+      return t.closeBtn;
+    }
+
+    function applyLanguage(lang) {
+      currentLang = TRANSLATIONS[lang] ? lang : "en";
+      const t = TRANSLATIONS[currentLang];
+
+      document.documentElement.lang = currentLang === "si" ? "si" : "en";
+      document.title = t.pageTitle;
+
+      btnEn.classList.toggle("active", currentLang === "en");
+      btnSi.classList.toggle("active", currentLang === "si");
+
+      document.getElementById("signTitle").textContent = t.signTitle;
+      document.getElementById("signSub").textContent = t.signSub;
+      document.getElementById("tapHint").textContent = t.tapHint;
+      document.getElementById("postBadge").textContent = t.postBadge;
+      document.getElementById("toLabel").textContent = t.toLabel;
+      document.getElementById("displayTo").textContent = t.displayTo;
+      document.getElementById("fromLabel").textContent = t.fromLabel;
+      document.getElementById("flipHint").textContent = t.flipHint;
+      document.getElementById("cardHeading").textContent = t.cardHeading;
+      document.getElementById("pill1").textContent = t.pill1;
+      document.getElementById("pill2").textContent = t.pill2;
+      document.getElementById("pill3").textContent = t.pill3;
+      document.getElementById("cardHighlight").textContent = t.cardHighlight;
+      document.getElementById("displaySign").textContent = t.displaySign;
+      replayBtn.textContent = t.replayBtn;
+      muteBtn.textContent = isMuted ? t.unmuteText : t.muteText;
+      document.getElementById("creditPrefix").textContent = t.creditPrefix;
+      document.getElementById("contactLink").textContent = t.contactCreator;
+
+      stepBtn.textContent = getStepButtonLabel();
+
+      if (envState === 2) {
+        startTypewriter();
+      } else {
+        resetTypewriter();
+      }
+    }
+
+    langSwitcher.addEventListener("click", (e) => {
+      e.stopPropagation();
+    });
+
+    btnEn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      applyLanguage("en");
+    });
+
+    btnSi.addEventListener("click", (e) => {
+      e.stopPropagation();
+      applyLanguage("si");
+    });
+
+    /* =====================================================================
        CARD MESSAGE TYPEWRITER
        ===================================================================== */
-    const CARD_MESSAGE = "May your days be merry and bright, filled with warm laughter, cozy moments, and endless blessings!";
     const typedTextEl = document.getElementById('typedText');
     const typeCursorEl = document.getElementById('typeCursor');
     let typingTimer = null;
 
     function startTypewriter() {
       clearTimeout(typingTimer);
+      const message = TRANSLATIONS[currentLang].cardMessage;
       typedTextEl.textContent = '';
       typeCursorEl.classList.remove('done');
       let idx = 0;
 
       function step() {
-        if (idx < CARD_MESSAGE.length) {
-          typedTextEl.textContent += CARD_MESSAGE.charAt(idx);
+        if (idx < message.length) {
+          typedTextEl.textContent += message.charAt(idx);
           idx++;
           typingTimer = setTimeout(step, 34);
         } else {
@@ -1228,14 +1394,6 @@
     /* =====================================================================
        INTERACTIVE FLOW: SNOWMAN -> ENVELOPE -> FLIP & OPEN
        ===================================================================== */
-    const snowmanScene = document.getElementById('snowmanScene');
-    const envelopeScene = document.getElementById('envelopeScene');
-    const envelope3d = document.getElementById('envelope3d');
-    const stepBtn = document.getElementById('stepBtn');
-    const replayBtn = document.getElementById('replayBtn');
-
-    let envState = 0; // 0 = front, 1 = flipped (closed), 2 = opened (card out)
-
     function openSnowman() {
       playCustomAudioIfReady();
       const rect = snowmanScene.getBoundingClientRect();
@@ -1246,7 +1404,7 @@
       envState = 0;
       envelope3d.classList.remove('flipped', 'opened');
       resetTypewriter();
-      stepBtn.textContent = '🔄 Flip Envelope';
+      stepBtn.textContent = getStepButtonLabel();
     }
 
     function advanceEnvelope() {
@@ -1254,11 +1412,11 @@
       if (envState === 0) {
         envelope3d.classList.add('flipped');
         envState = 1;
-        stepBtn.textContent = '✉️ Open Card';
+        stepBtn.textContent = getStepButtonLabel();
       } else if (envState === 1) {
         envelope3d.classList.add('opened');
         envState = 2;
-        stepBtn.textContent = '📩 Close Card';
+        stepBtn.textContent = getStepButtonLabel();
         startTypewriter();
         const rect = envelope3d.getBoundingClientRect();
         spawnBurst(rect.left + rect.width / 2, rect.top + 60, 48);
@@ -1266,7 +1424,7 @@
         envelope3d.classList.remove('opened');
         resetTypewriter();
         envState = 1;
-        stepBtn.textContent = '✉️ Open Card';
+        stepBtn.textContent = getStepButtonLabel();
       }
     }
 
@@ -1276,7 +1434,7 @@
       resetTypewriter();
       envelopeScene.classList.remove('active');
       snowmanScene.classList.remove('hidden');
-      stepBtn.textContent = '🔄 Flip Envelope';
+      stepBtn.textContent = getStepButtonLabel();
     }
 
     snowmanScene.addEventListener('click', openSnowman);
