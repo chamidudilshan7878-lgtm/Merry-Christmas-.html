@@ -118,37 +118,36 @@
       to { transform: translate3d(0, 0, 0) scale(1.04); }
     }
 
-    /* Santa Sleigh Scene */
+    /* Animated Scene Santa & Reindeer Sleigh (Non-Emoji Illustrated + Video Ready) */
     .santa-sleigh-wrap {
       position: fixed;
-      top: 13%;
-      left: -260px;
+      top: 12%;
+      left: -300px;
       z-index: 3;
       pointer-events: none;
       will-change: transform, opacity;
-      animation: flySantaWhimsical 20s ease-in-out infinite;
-    }
-    .santa-sleigh {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 27px;
-      white-space: nowrap;
-      filter: drop-shadow(0 0 8px rgba(254, 240, 138, 0.65));
-      animation: sleighBounce 1.1s ease-in-out infinite alternate;
+      animation: flySantaWhimsical 22s ease-in-out infinite;
     }
     .sleigh-trail {
-      font-size: 13px;
-      letter-spacing: 3px;
-      color: #fef08a;
-      text-align: right;
-      margin-top: -4px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: -2px;
       opacity: 0.85;
     }
-    @keyframes sleighBounce {
-      0% { transform: translate3d(0, -3px, 0) rotate(-6deg) scaleX(1); }
-      50% { transform: translate3d(0, 4px, 0) rotate(5deg) scaleX(1.04); }
-      100% { transform: translate3d(0, -2px, 0) rotate(-4deg) scaleX(1); }
+    .sleigh-trail span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fef08a;
+      box-shadow: 0 0 8px #fde047;
+      animation: trailSpark 1s ease-in-out infinite alternate;
+    }
+    .sleigh-trail span:nth-child(2) { animation-delay: 0.2s; }
+    .sleigh-trail span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes trailSpark {
+      from { transform: scale(0.6); opacity: 0.35; }
+      to { transform: scale(1.25); opacity: 1; }
     }
     @keyframes flySantaWhimsical {
       0% { transform: translate3d(0, 12px, 0) rotate(-4deg); opacity: 0; }
@@ -157,7 +156,7 @@
       48% { transform: translate3d(calc(48vw + 110px), 18px, 0) rotate(-7deg); }
       72% { transform: translate3d(calc(72vw + 170px), -22px, 0) rotate(5deg); }
       90% { opacity: 1; }
-      100% { transform: translate3d(calc(100vw + 280px), 6px, 0) rotate(2deg); opacity: 0; }
+      100% { transform: translate3d(calc(100vw + 320px), 6px, 0) rotate(2deg); opacity: 0; }
     }
 
     /* Top Control Bar */
@@ -391,6 +390,183 @@
       padding: 16px;
     }
 
+    .snowman-scene {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      padding: 20px;
+      z-index: 30;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+    }
+    .snowman-scene.hidden {
+      transform: scale(0.1) rotate(25deg);
+      opacity: 0;
+      pointer-events: none;
+      display: none;
+    }
+
+    .snowman-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      will-change: transform;
+      animation: floatGentle 3.2s ease-in-out infinite;
+    }
+    @keyframes floatGentle {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -6px, 0); }
+    }
+
+    .snowman {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .hat-top {
+      width: 44px;
+      height: 34px;
+      background: #1e293b;
+      border-radius: 5px 5px 0 0;
+      position: relative;
+    }
+    .hat-band {
+      position: absolute;
+      bottom: 4px;
+      width: 100%;
+      height: 7px;
+      background: #dc2626;
+    }
+    .hat-brim {
+      width: 68px;
+      height: 9px;
+      background: #0f172a;
+      border-radius: 99px;
+      margin-bottom: -4px;
+      z-index: 2;
+    }
+    .head {
+      width: 66px;
+      height: 66px;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #e2e8f0);
+      border-radius: 50%;
+      position: relative;
+      box-shadow: inset -6px -6px 12px rgba(0,0,0,0.1);
+      z-index: 1;
+    }
+    .eye {
+      width: 7px;
+      height: 7px;
+      background: #0f172a;
+      border-radius: 50%;
+      position: absolute;
+      top: 22px;
+    }
+    .eye.left { left: 19px; }
+    .eye.right { right: 19px; }
+    .carrot {
+      width: 0;
+      height: 0;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 22px solid #f97316;
+      position: absolute;
+      top: 31px;
+      left: 31px;
+      border-radius: 2px;
+    }
+    .smile {
+      width: 24px;
+      height: 10px;
+      border-bottom: 3px dotted #0f172a;
+      border-radius: 50%;
+      position: absolute;
+      bottom: 14px;
+      left: 21px;
+    }
+    .scarf {
+      width: 58px;
+      height: 14px;
+      background: #dc2626;
+      border-radius: 8px;
+      margin-top: -6px;
+      z-index: 3;
+      position: relative;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+    .scarf-tail {
+      width: 14px;
+      height: 34px;
+      background: #b91c1c;
+      border-radius: 4px;
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      transform: rotate(-10deg);
+    }
+    .belly {
+      width: 96px;
+      height: 92px;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #cbd5e1);
+      border-radius: 50%;
+      margin-top: -8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: inset -8px -8px 15px rgba(0,0,0,0.12);
+    }
+    .btn-dot {
+      width: 8px;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 50%;
+    }
+    .base-ball {
+      width: 124px;
+      height: 112px;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #cbd5e1);
+      border-radius: 50%;
+      margin-top: -16px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+    }
+
+    .wood-sign {
+      background: linear-gradient(135deg, #92400e, #78350f);
+      border: 3px solid #fef08a;
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-left: -14px;
+      margin-top: 20px;
+      color: #fff;
+      text-align: center;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.4);
+      transform: rotate(-4deg);
+      animation: signWiggle 2.4s ease-in-out infinite alternate;
+      position: relative;
+      z-index: 4;
+    }
+    @keyframes signWiggle {
+      from { transform: rotate(-5deg) scale(1); }
+      to { transform: rotate(2deg) scale(1.03); }
+    }
+    .wood-sign .title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 32px;
+      color: #fef08a;
+      line-height: 1.1;
+    }
+    .wood-sign .sub {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #fde68a;
+      margin-top: 3px;
+    }
     .tap-hint {
       margin-top: 16px;
       background: rgba(255, 255, 255, 0.18);
@@ -693,45 +869,93 @@
       z-index: 40;
     }
   
-    /* Santa Arrival & Drop Gift */
+    /* Cinematic Santa Sleigh Arrival & Drop Gift (Animated Character + Optional MP4 Video) */
     .santa-drop-wrap {
       position: fixed;
-      top: 14%;
-      left: -260px;
+      top: 11%;
+      left: -340px;
       z-index: 32;
       pointer-events: none;
       will-change: transform, opacity;
       opacity: 0;
     }
     .santa-drop-wrap.active {
-      animation: santaFlyAcross 3.2s cubic-bezier(0.22, 0.78, 0.36, 1) forwards;
+      animation: santaFlyAcross 3.4s cubic-bezier(0.22, 0.78, 0.36, 1) forwards;
     }
-    .santa-drop-sleigh {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 32px;
-      white-space: nowrap;
-      filter: drop-shadow(0 0 12px rgba(254, 240, 138, 0.85));
-      animation: sleighBounce 0.85s ease-in-out infinite alternate;
+    .santa-cinematic-stage {
+      position: relative;
+      width: 250px;
+      height: 118px;
+      border-radius: 16px;
+      overflow: visible;
+      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 16px rgba(254, 240, 138, 0.45));
+      animation: sleighGallop 0.48s ease-in-out infinite alternate;
+    }
+    .santa-video-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+      z-index: 3;
+      display: none;
+    }
+    .santa-video-layer.has-video {
+      display: block;
+    }
+    .santa-svg-rig {
+      width: 100%;
+      height: 100%;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+    .reindeer-leg-front {
+      transform-origin: 185px 78px;
+      animation: legRunFront 0.36s ease-in-out infinite alternate;
+    }
+    .reindeer-leg-back {
+      transform-origin: 165px 78px;
+      animation: legRunBack 0.36s ease-in-out infinite alternate;
+    }
+    .santa-wave-arm {
+      transform-origin: 96px 56px;
+      animation: santaWave 0.55s ease-in-out infinite alternate;
+    }
+    @keyframes sleighGallop {
+      0% { transform: translate3d(0, -4px, 0) rotate(-2deg); }
+      100% { transform: translate3d(0, 4px, 0) rotate(2.5deg); }
+    }
+    @keyframes legRunFront {
+      0% { transform: rotate(-24deg); }
+      100% { transform: rotate(22deg); }
+    }
+    @keyframes legRunBack {
+      0% { transform: rotate(22deg); }
+      100% { transform: rotate(-24deg); }
+    }
+    @keyframes santaWave {
+      0% { transform: rotate(-14deg); }
+      100% { transform: rotate(18deg); }
     }
     @keyframes santaFlyAcross {
       0% {
-        transform: translate3d(0, 10px, 0) rotate(-4deg);
+        transform: translate3d(0, 14px, 0) rotate(-3deg);
         opacity: 0;
       }
-      15% {
+      14% {
         opacity: 1;
       }
       50% {
-        transform: translate3d(calc(50vw + 90px), -18px, 0) rotate(3deg);
+        transform: translate3d(calc(50vw - 95px), -18px, 0) rotate(2deg);
         opacity: 1;
       }
       88% {
         opacity: 1;
       }
       100% {
-        transform: translate3d(calc(100vw + 260px), -8px, 0) rotate(2deg);
+        transform: translate3d(calc(100vw + 320px), -10px, 0) rotate(1.5deg);
         opacity: 0;
       }
     }
@@ -848,6 +1072,7 @@
       letter-spacing: 0.5px;
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
     }
+
   </style>
 </head>
 <body>
@@ -857,16 +1082,39 @@
   <div class="shooting-star s2"></div>
   <div class="moon"></div>
 
-  <!-- Santa Sleigh Scene -->
-  <div class="santa-sleigh-wrap">
-    <div class="santa-sleigh">🦌💫🛷🎅🎁✨</div>
-    <div class="sleigh-trail">✦ ✧ ✦ ✧ ✦</div>
+  <!-- Background Animated Santa Sleigh (No Emoji) -->
+  <div class="santa-sleigh-wrap" aria-hidden="true">
+    <svg width="210" height="84" viewBox="0 0 250 118" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Sleigh Runner -->
+      <path d="M22 92H96C106 92 114 85 116 76" stroke="#facc15" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M36 92V82M82 92V82" stroke="#eab308" stroke-width="3"/>
+      <!-- Sleigh Body -->
+      <path d="M26 52C26 68 40 80 58 80H96C106 80 112 72 114 62L98 62L92 52H26Z" fill="#b91c1c" stroke="#fef08a" stroke-width="2"/>
+      <!-- Gift Sack in Sleigh -->
+      <ellipse cx="48" cy="48" rx="16" ry="14" fill="#92400e" stroke="#fde68a" stroke-width="1.5"/>
+      <!-- Santa Character -->
+      <circle cx="80" cy="36" r="10" fill="#fde68a"/>
+      <path d="M70 32C70 22 92 22 92 32H70Z" fill="#dc2626"/>
+      <circle cx="92" cy="31" r="3.5" fill="#ffffff"/>
+      <path d="M73 39C74 47 86 47 87 39Z" fill="#ffffff"/>
+      <rect x="71" y="46" width="18" height="16" rx="5" fill="#dc2626"/>
+      <!-- Reindeer -->
+      <ellipse cx="176" cy="64" rx="18" ry="10" fill="#78350f"/>
+      <circle cx="196" cy="54" r="7" fill="#78350f"/>
+      <circle cx="203" cy="54" r="2.5" fill="#ef4444"/>
+      <path d="M194 48L190 38M194 42L198 37M198 48L203 39" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
+      <line x1="164" y1="73" x2="158" y2="88" stroke="#451a03" stroke-width="3" stroke-linecap="round"/>
+      <line x1="186" y1="73" x2="194" y2="88" stroke="#451a03" stroke-width="3" stroke-linecap="round"/>
+      <!-- Reins -->
+      <line x1="88" y1="48" x2="192" y2="54" stroke="#fef08a" stroke-width="1.5" stroke-dasharray="3 2"/>
+    </svg>
+    <div class="sleigh-trail"><span></span><span></span><span></span></div>
   </div>
 
   <canvas id="bgCanvas"></canvas>
   <canvas id="fxCanvas"></canvas>
 
-  <!-- Repository Audio Player -->
+  <!-- Hidden Audio Input & Player -->
   <audio id="bgAudio" src="./song.mp3" loop preload="auto"></audio>
 
   <!-- Top Controls -->
@@ -914,9 +1162,64 @@
   <!-- Creator Credit in Bottom Right Corner -->
   <div class="creator-credit"><span id="creditPrefix">Made by</span> <span>Chamidu Dilshan</span> · <a id="contactLink" href="https://wa.me/94768864772?text=Hi" target="_blank" rel="noopener noreferrer">Contact creator</a></div>
 
-  <!-- Santa Flying In & Dropping Gift on Load -->
+  <!-- Santa Flying In & Dropping Gift on Load (Animated Sleigh + Optional ./santa.mp4 Video) -->
   <div class="santa-drop-wrap" id="santaDropWrap">
-    <div class="santa-drop-sleigh">🦌💫🛷🎅🎁✨</div>
+    <div class="santa-cinematic-stage" id="santaCinematicStage">
+      <video id="santaVideo" class="santa-video-layer" src="./santa.mp4" muted playsinline preload="auto"></video>
+      <svg class="santa-svg-rig" id="santaSvgRig" viewBox="0 0 250 118" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Golden Sky Glow -->
+        <ellipse cx="135" cy="62" rx="108" ry="44" fill="rgba(250, 204, 21, 0.14)"/>
+
+        <!-- Sleigh Runner & Frame -->
+        <path d="M18 96H104C115 96 123 88 125 78" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+        <path d="M34 96V84M88 96V84" stroke="#eab308" stroke-width="3.5"/>
+        <path d="M22 50C22 70 40 84 62 84H102C114 84 121 75 123 63L104 63L96 50H22Z" fill="#dc2626" stroke="#fef08a" stroke-width="2.2"/>
+        <path d="M26 67H116" stroke="#fef08a" stroke-width="2" stroke-dasharray="5 4"/>
+
+        <!-- Gift Sack -->
+        <path d="M36 52C36 37 50 30 62 34C72 37 74 46 70 54H36Z" fill="#92400e" stroke="#fde68a" stroke-width="1.8"/>
+        <circle cx="56" cy="33" r="4" fill="#facc15"/>
+
+        <!-- Santa Body & Head -->
+        <rect x="74" y="45" width="22" height="20" rx="6" fill="#dc2626" stroke="#fef08a" stroke-width="1.5"/>
+        <rect x="74" y="55" width="22" height="4" fill="#0f172a"/>
+        <rect x="82" y="54" width="6" height="6" rx="1" fill="#facc15"/>
+        <circle cx="85" cy="33" r="11" fill="#fde68a"/>
+        <!-- Santa Hat -->
+        <path d="M73 30C73 17 99 17 99 30H73Z" fill="#dc2626" stroke="#fef08a" stroke-width="1.5"/>
+        <rect x="72" y="28" width="28" height="5" rx="2.5" fill="#ffffff"/>
+        <circle cx="100" cy="26" r="4.5" fill="#ffffff"/>
+        <!-- Beard & Eyes -->
+        <circle cx="82" cy="32" r="1.5" fill="#0f172a"/>
+        <circle cx="90" cy="32" r="1.5" fill="#0f172a"/>
+        <path d="M75 37C76 48 94 48 95 37C90 40 80 40 75 37Z" fill="#ffffff"/>
+
+        <!-- Waving Santa Arm -->
+        <g class="santa-wave-arm">
+          <path d="M95 52L111 41" stroke="#dc2626" stroke-width="5.5" stroke-linecap="round"/>
+          <circle cx="113" cy="40" r="3.5" fill="#ffffff"/>
+        </g>
+
+        <!-- Reins -->
+        <line x1="106" y1="45" x2="196" y2="54" stroke="#fef08a" stroke-width="1.8"/>
+
+        <!-- Animated Reindeer -->
+        <ellipse cx="176" cy="64" rx="21" ry="11" fill="#78350f" stroke="#fde68a" stroke-width="1.5"/>
+        <g class="reindeer-leg-back">
+          <line x1="163" y1="73" x2="155" y2="91" stroke="#451a03" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+        <g class="reindeer-leg-front">
+          <line x1="188" y1="73" x2="198" y2="91" stroke="#451a03" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+        <!-- Reindeer Neck & Head -->
+        <path d="M190 58L204 49" stroke="#78350f" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="207" cy="48" r="7.5" fill="#78350f" stroke="#fde68a" stroke-width="1.4"/>
+        <circle cx="215" cy="49" r="3.2" fill="#ef4444"/>
+        <circle cx="209" cy="46" r="1.4" fill="#0f172a"/>
+        <!-- Antlers -->
+        <path d="M204 41L198 29M204 35L210 29M208 41L215 30" stroke="#fef08a" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </div>
   </div>
 
   <!-- Main Interactive Stage -->
@@ -993,7 +1296,7 @@
 
   <script>
     /* =====================================================================
-       AUDIO PLAYER (PLAYS ./song.mp3 FROM GITHUB REPOSITORY)
+       AUDIO PLAYER & LOCAL AUDIO FILE UPLOAD
        ===================================================================== */
     const bgAudio = document.getElementById('bgAudio');
     const muteBtn = document.getElementById('muteBtn');
@@ -1016,8 +1319,7 @@
       isMuted = !isMuted;
       bgAudio.muted = isMuted;
       muteBtn.classList.toggle('muted', isMuted);
-      const t = TRANSLATIONS[currentLang];
-      muteBtn.textContent = isMuted ? t.unmuteText : t.muteText;
+      muteBtn.textContent = isMuted ? '🔇 Unmute' : '🔊 Mute';
       if (!isMuted) {
         bgAudio.play().catch(() => {});
       }
@@ -1363,6 +1665,20 @@
     /* =====================================================================
        SANTA ARRIVAL -> DROP GIFT BOX -> OPEN GIFT -> ENVELOPE
        ===================================================================== */
+    const santaVideo = document.getElementById('santaVideo');
+    const santaSvgRig = document.getElementById('santaSvgRig');
+
+    if (santaVideo) {
+      santaVideo.addEventListener('loadeddata', () => {
+        santaVideo.classList.add('has-video');
+        if (santaSvgRig) santaSvgRig.style.display = 'none';
+      });
+      santaVideo.addEventListener('error', () => {
+        santaVideo.classList.remove('has-video');
+        if (santaSvgRig) santaSvgRig.style.display = 'block';
+      });
+    }
+
     function startSantaGiftDrop() {
       clearTimeout(dropTimer);
       clearTimeout(bounceTimer);
@@ -1374,6 +1690,11 @@
       resetTypewriter();
       envState = 0;
       stepBtn.textContent = getStepButtonLabel();
+
+      if (santaVideo && santaVideo.classList.contains('has-video')) {
+        santaVideo.currentTime = 0;
+        santaVideo.play().catch(() => {});
+      }
 
       santaDropWrap.classList.remove('active');
       void santaDropWrap.offsetWidth;
